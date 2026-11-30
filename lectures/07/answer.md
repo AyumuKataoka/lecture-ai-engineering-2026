@@ -130,6 +130,10 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
-- `terraform destroy` の最後の行：
+- 片付けの状況：済（2026-11-30）
+- `terraform destroy` の最後の行：`Apply complete! Resources: 0 added, 0 changed, 36 destroyed.`
+  - `terraform plan -destroy` で 36 個の削除だけであることを確かめ、その計画を保存（`-out`）して `terraform apply` で適用したため、`Destroy complete!` ではなくこの表示になった。そのあとの `terraform state list` は 0 件
 - state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
+  - `delete-state-bucket.sh` は、state が空であることの確認（`state に管理中のリソースはありません。`）までは進んだが、中の版を消す `aws s3api` の `--query` で `Bad value for --query ... Parse error` になって止まった。macOS の標準の bash 3.2 で、`--query "{Objects: ..., Quiet: ...}"` の `{…,…}` が正しく扱われなかったためと考えられる
+  - スクリプトと同じ処理（すべての版と削除マーカーを `delete-objects` で消してから `delete-bucket`）を手で実行し、`simplechat-tfstate-<ACCOUNT_ID>-us-east-1` を削除した。`head-bucket` は `404 Not Found`
+- 残っていないことの確認：CLI で、S3（`simplechat` で始まるバケット）・CloudFront・Lambda・API Gateway・Cognito・CloudWatch Logs（`/aws/lambda/simplechat`）・IAM ロール・Secrets Manager が、どれも 0 件であることを確かめた
