@@ -57,16 +57,25 @@
     }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：`Apply complete! Resources: 36 added, 0 changed, 0 destroyed.`
+- STEP 4 の `cloudfront_distribution_id`：`E2H2TLKIMVZWIL`
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
+
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-
+2026-11-30T11:25:50.323000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 Using model: us.amazon.nova-lite-v1:0
+2026-11-30T11:25:53.743000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 Bedrock response: {"output": {"message": {"content": [{"text": "AIに相談するには、以下のようなステップを踏むことができます：\n\n1. **明確な質問を準備する**:\n   - 具体的な質問を用意しておく。例えば、「Pythonでデータ分析を行うにはどうすればいいですか？」のような具体的な質問。\n\n2. **適切なプラットフォームを選ぶ**:\n   - **チャットボット**: 多くのウェブサイトやアプリにはAIチャットボットが搭載されています。例えば、SlackのSlackbotやGoogle Assistantなど。\n   - **フォーラムやコミュニティ**: Redditの特定のトピックに特化したサブレディット、Stack Overflowなど。\n   - **AI開発プラットフォーム**: Microsoft Azure、Google Cloud、Amazon Web Servicesなどのクラウドサービスが提供するAIツール。\n\n3. **質問を入力する**:\n   - プラットフォームに質問を入力し、AIが理解できるように明確に表現する。\n\n4. **応答を理解する**:\n   - 提供された回答をよく読み、十分に理解する。必要であれば、フォローアップの質問をする。\n\n5. **フィードバックを提供する**（必要に応じて）:\n   - 多くのAIシステムでは、ユーザーのフィードバックを元に改善が行われる。役に立った場合は、評価やフィードバック機能を利用すると良い。\n\n### 具体的な例\n\n**質問**: 「Pythonで機械学習を行うにはどうすればいいですか？」\n\n**プラットフォーム**: Stack Overflow\n\n1. Stack Overflowにアクセスする。\n2. 検索バーに「Pythonで機械学習を行うにはどうすればいいですか？」と入力する。\n3. 関連する質問や回答を探す。\n4. 役に立つ回答を見つけたら、その内容を理解し、実践してみる。\n\n**プラットフォーム**: AIチャットボット（例: Google Assistant）\n\n1. Google Assistantを起動する。\n2. 「Pythonで機械学習を行うにはどうすればいいですか？」と尋ねる。\n3. 提供された回答を読み、役立つ情報を抽出する。\n\n### オンラインツール\n\n1. **GitHub**: 機械学習やデータ分析に関するオープンソースプロジェクトを探す。\n2. **Kaggle**: データサイエンスのコンペティションや学習ノートが豊"}], "role": "assistant"}}, "stopReason": "max_tokens", "usage": {"inputTokens": 4, "outputTokens": 512, "totalTokens": 516, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T11:25:53.764000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 REPORT RequestId: 30769bb5-7955-4a80-b83b-f61650d3eb0b    Duration: 5233.55 ms      Billed Duration: 5569 ms        Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 335.18 ms
+2026-11-30T11:26:01.020000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 Using model: us.amazon.nova-lite-v1:0
+2026-11-30T11:26:03.380000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 Bedrock response: {"output": {"message": {"content": [{"text": "相談する内容や目的によって、最適なAIツールやプラットフォームは異なります。以下にいくつかの一般的な用途と推奨されるツールを示します：\n\n### プログラミングやコーディングの質問\n\n**ツール**:\n- **Stack Overflow**: プログラミング関連の質問に回答を提供するコミュニティ。\n- **GitHub**: コードの共有やコラボレーション、プロジェクトの探索に役立つ。\n\n**質問例**:\n- 「PythonでAPIをリクエストするにはどうすればいいですか？」\n\n### 機械学習やデータ分析\n\n**ツール**:\n- **Kaggle**: データサイエンスコンペティション、学習ノート、データセットが豊富。\n- **Google Colab**: 無料のJupyterノートブック環境で機械学習モデルの開発や実行が行える。\n\n**質問例**:\n- 「機械学習モデルを評価するための指標にはどのようなものがありますか？」\n\n### 自然言語処理\n\n**ツール**:\n- **Hugging Face**: 自然言語処理モデルの共有や使用が行える。\n- **Google Cloud Natural Language API**: テキスト分析のためのクラウドサービス。\n\n**質問例**:\n- 「テキスト分類に適した機械学習モデルを教えてください。」\n\n### 一般的な質問や知識\n\n**ツール**:\n- **Google Assistant**: 日常的な質問や知識のクエリに回答。\n- **Bing AI**: さまざまな質問に対する詳細な回答を提供。\n\n**質問例**:\n- 「人工知能の基礎知識を教えてください。」\n\n### 特定の分野の質問\n\n**ツール**:\n- **Redditの特定のサブレディット**: 特定の分野に特化した知識や経験を共有するコミュニティ。\n- **専門家フォーラム**: 特定の分野の専門家が集まるフォーラム。\n\n**質問例**:\n- 「機械学習の研究論文を読むコツを教えてください。」\n\n### 総合的なツール\n\n**ツール**:\n- **Wolfram Alpha**: 計算や知識のクエリに回答。\n- **DuckDuckGo**: 匿名性を保ちながら検索し、AIベースの回答を得られる。\n\n### まとめ\n\n- **プログラミング"}], "role": "assistant"}}, "stopReason": "max_tokens", "usage": {"inputTokens": 526, "outputTokens": 512, "totalTokens": 1038, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-11-30T11:26:03.383000+00:00 2026/11/30/[$LATEST]fabf3aede16e4f6cbe00c9a7cdfc3481 REPORT RequestId: 1b36119b-a727-46e4-b048-2f4fa52f66f6    Duration: 2363.30 ms      Billed Duration: 2364 ms        Memory Size: 128 MB     Max Memory Used: 90 MB
 ```
 
 - 気づき・疑問：
+
+
+
 
 ## 宿題
 
@@ -83,9 +92,32 @@
 <!-- 実装まで進んだら書きます。 -->
 
 - 変更したところと理由：
-- plan の差分（最後の行と、変わるリソース）：
-- 変更の前後の結果（同じ質問での違い）：
-- 戻し方と、戻した結果：
+  - 変更1（モデル）：`terraform.tfvars` の `model_id` を `us.amazon.nova-lite-v1:0` → `us.amazon.nova-micro-v1:0`。より安く速いモデルで、回答の質・速さがどう変わるかを見るため
+  - 変更2（生成量）：`simplechat/lambda/index.py` の `maxTokens` を 512 → 2048。変更1 の比較で、どちらのモデルも 512 トークンで回答が途中で切れていた（`stopReason: max_tokens`）ため。10000 も考えたが、512 トークンで約 4 秒かかっており、10000 だと API Gateway（29 秒）と Lambda（30 秒）の上限を超えるので 2048 にした
+  - 4 パターンで比べた：P11（lite・512、初期状態）、P12（micro・512）、P21（lite・2048）、P22（micro・2048）
+- plan の差分（最後の行と、変わるリソース）：いずれも `Plan: 0 to add, 1 to change, 0 to destroy.`、変わるのは `aws_lambda_function.chat` だけ（update in-place）
+  - 変更1：`~ "MODEL_ID" = "us.amazon.nova-lite-v1:0" -> "us.amazon.nova-micro-v1:0"`
+  - 変更2：`~ source_code_hash = "brxEawySDbKyPxuBaYHMWxOTTst568fAsfmeVyulcu0=" -> "w2AkTsqwiewZt08EaTZOIcLG+LSwYN9ARKYCr7949rE="`
+- 変更の前後の結果（同じ質問での違い）：毎回、新しい会話で送った。P1x と P2x は質問が違う（P2x は「2000文字以内で」を加えた）
+
+  - P1x の質問：「AIの世界では、古典的なMLからLLMなどの生成AIに発展してきた歴史があります。ただ、古典的MLから生成AIには大きな飛躍があると感じています。その理由と実際の飛躍ポイントを教えてください。」
+  - P2x の質問：P1x の「実際の飛躍ポイントを」のあとに「2000文字以内で、」を加えたもの
+
+  | | モデル | maxTokens | 時刻（UTC） | 入力 / 出力トークン | stopReason | 実行時間 | 回答の文字数 |
+  |---|---|---|---|---|---|---|---|
+  | P11 | nova-lite | 512 | 11:37:13 | 54 / 512 | max_tokens（途中で切れた） | 4470 ms | 818 |
+  | P12 | nova-micro | 512 | 11:38:43 | 54 / 512 | max_tokens（途中で切れた） | 3970 ms | 923 |
+  | P21 | nova-lite | 2048 | 11:47:28 | 62 / 1597 | end_turn（書き終わった） | 11069 ms | 2566 |
+  | P22 | nova-micro | 2048 | 11:49:40 | 62 / 1169 | end_turn（書き終わった） | 6828 ms | 2009 |
+
+  - 512 では、モデルによらず回答が途中で切れた。P11 は観点ごとに古典的ML と LLM を対比する形、P12 は GPU・TPU・Attention など具体的な用語が多く、「飛躍ポイント」の節に入ったところで切れた
+  - 2048 にすると、どちらのモデルも最後まで書き終わった。遅い lite でも 11 秒で、上限（29 秒）に余裕がある
+  - micro は lite より出力が約 3 割少なく、時間は約 4 割短い。「2000文字以内」の指示は micro がほぼ守り（空白を除き 1882 字）、lite は守らなかった（2566 字）
+  - 一方で micro の回答には、確かでない名前（「Deep Learning Research Group（DTR）」）や、「事前学習」を「前提訓練」とする不自然な用語が混ざった。lite は具体例（翻訳・会話・生成）まであるが、同じ項目（転移学習の有効性など）が 2 つの節に重なっていた
+  - 速さ・料金・指示への従い方は micro、内容の確かさは lite がよい。どれも 1 回ずつの結果
+- 戻し方と、戻した結果：`git restore simplechat/lambda/index.py` で `maxTokens` を 512 に、`terraform.tfvars` の `model_id` を手で `us.amazon.nova-lite-v1:0` に戻し、plan（`~ "MODEL_ID" = "us.amazon.nova-micro-v1:0" -> "us.amazon.nova-lite-v1:0"` と `source_code_hash` が元の `brxEaw…` に戻る差分だけ）を確かめてから apply した
+  - `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+  - そのあとの `terraform plan -detailed-exitcode` は差分なし（終了コード 0）。Lambda の `MODEL_ID` は `us.amazon.nova-lite-v1:0`
 
 ### 発展1 の記録
 
